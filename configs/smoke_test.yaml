@@ -1,0 +1,41 @@
+# Smoke-test configuration: a few tiny epochs to check the pipeline runs end to end.
+
+# Dataset paths
+dataset_root: ""  # If empty, BIWI will be auto-downloaded/loaded from local cache (data/biwi/faces_0) via kagglehub
+
+# Image dimensions (RGBD format)
+image_height: 200
+image_width: 200
+channels: 4  # RGB (3 channels) + Depth (1 channel)
+
+# Dataset split
+num_train_identities: 18  # First 18 identities (01-18) for training
+num_val_identities: 6     # Last 6 identities (19-24) for validation
+
+# Training hyperparameters
+batch_size_train: 16
+batch_size_val: 4
+epochs: 2
+steps_per_epoch: 3
+validation_steps: 2
+learning_rate: 0.001
+
+# Loss function
+margin: 1.0  # Contrastive loss margin
+
+# Evaluation parameters
+eval_threshold: 0.5   # Distance threshold for same/different decision
+eval_num_pairs: 20    # Number of pairs per class (same/different) for evaluation
+
+# Output directories
+output_dir: "outputs"
+checkpoint_dir: "checkpoints"
+plots_dir: "plots"
+
+# Reproducibility
+seed: 42
+
+# Model architecture (SqueezeNet-inspired)
+embedding_dim: 128
+dropout_rate: 0.2
+
